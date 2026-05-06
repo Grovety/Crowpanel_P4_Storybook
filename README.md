@@ -26,9 +26,16 @@ The firmware will block on boot if either of these runtime requirements is missi
 - the GRC AI Add-on in the wireless slot
 - the microSD card inserted into the TF card slot
 
+> **First-time setup note**
+>
+> CrowPanel Advance ESP32-P4 contains a separate ESP32-C6 controller used for Wi-Fi communication.
+> If the board is new, the ESP32-C6 may come from the factory with an older Wi-Fi firmware version.
+> It is recommended to update it using the flashing utility from the [`esp32c6/`](./esp32c6/) folder before running the application.
+
 ## Repository Structure
 
 - `firmware/` — flashing utility and prebuilt binaries.
+- `esp32c6/` — flashing itility and binaries.
 - `main/` — application entrypoint and top-level project configuration
 - `components/` — reusable firmware components: UI, runtime, media, audio, provisioning, board support extensions, add-on transport
 - `spiffs_root/assets/` — asset sources: 
@@ -61,6 +68,7 @@ This project intentionally splits assets across two storage backends:
   - story still images bundled with the firmware image set
 - **microSD**
   - large animation assets accessed through `sd:/assets/...`
+  - use a FAT32-formatted card
 
 In the current repository:
 
@@ -148,7 +156,6 @@ git lfs pull
 ```text
 <SD root>/assets/
 ```
-
 For example, the resulting card layout should contain files such as:
 
 ```text
@@ -159,6 +166,17 @@ assets/bird_idle.gif
 assets/bird_start_talk.gif
 assets/bird_talk.gif
 ```
+#### USB-C ports and power
+
+CrowPanel Advance ESP32-P4 has two USB-C ports:
+
+- **UART0** — flashing firmware and serial logs
+- **USB 2.0** — native USB port, can also provide extra 5V power
+
+Use **UART0** as the main cable for flashing and debugging.  
+If the board becomes unstable under load — resets, brownouts, lost serial logs, audio/backlight/Wi-Fi issues — connect a second USB-C cable to **USB 2.0** as supplemental **5V power**.
+
+If one cable works reliably, the second cable is not needed.
 
 ### 5. Build
 
@@ -182,7 +200,6 @@ Required files inside the selected folder:
 - `partition-table.bin` @ `0x8000`
 - `proj.bin` @ `0x10000`
 - `spiffs.bin` @ `0x110000`
-
 
 ## UI (SquareLine Studio / LVGL)
 
@@ -222,4 +239,3 @@ UI sources live in `components/ui/`. The current UI is centered around three mai
 ![](readme_images/open_text.png)
 ![](readme_images/open_choice.png)
 ![](readme_images/settings.png)
-

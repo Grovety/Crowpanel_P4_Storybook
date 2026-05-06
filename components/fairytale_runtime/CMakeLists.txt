@@ -1,0 +1,17 @@
+idf_component_register(
+    SRCS
+        "src/fairytale_runtime.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        audio_session
+        esp_event
+        esp_netif
+        settings_store
+        softap_provisioning
+        ui
+        ui_dispatch
+        media_pipeline
+        driver
+        espressif__esp32_p4_function_ev_board
+)

@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "src/audio_session.cpp"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        audio_player_p4
+        himax_p4
+)

@@ -12,7 +12,6 @@ All processing happens locally on the devices — no cloud, network, or external
 
 - **GRC AI Add-on**:
   - [ELECROW GRC AI Add-on](https://www.elecrow.com/grc-ai-add-on-for-crowpanel-on-hx6538.html)
-  - [tinyTTS firmware](https://github.com/Grovety/grc_ai_add-on/tree/Fairy_Tale_TinyTTS/grc_ai_add-on)
 - **ELECROW CrowPanel Advance 7", 9", or 10.1"**:
   - [7" panel](https://www.elecrow.com/crowpanel-advanced-7inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-with-wifi-6-compatible-with-arduino-lvgl-micropython.html)
   - [9" panel](https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html)
